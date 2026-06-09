@@ -1,87 +1,77 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { siteConfig } from "@/lib/config"
+import { buildPageMetadata } from "@/lib/seo"
+import { localSeo } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about the Next.js Ecommerce Starter template and Epic Design Labs, the team behind it.",
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: `About Us — Custom Workwear & Branded Clothing London`,
+  description: `Learn about ${siteConfig.name} — London's trusted supplier for custom workwear, branded clothing, logo printing and embroidery across Greater London.`,
+  path: "/about",
+  keywords: ["about workwear London", "branded clothing company London"],
+})
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight">About This Starter</h1>
+      <h1 className="text-3xl font-bold tracking-tight">
+        About {siteConfig.name}
+      </h1>
+      <p className="mt-4 text-lg text-muted-foreground">
+        Your London partner for custom workwear, branded clothing, logo printing
+        and embroidery.
+      </p>
+
       <div className="mt-8 space-y-6 text-muted-foreground">
         <p>
-          The Next.js Ecommerce Starter is a free, open-source template designed
-          to give developers and businesses a production-ready foundation for
-          building modern online stores. It&apos;s built with Next.js, Tailwind CSS,
-          and shadcn/ui — and it&apos;s designed to connect to any checkout or
-          payment system.
+          Based in <strong className="text-foreground">{localSeo.city}</strong>
+          , {siteConfig.name} helps businesses, trades, schools and events teams
+          look professional with{" "}
+          <strong className="text-foreground">branded workwear</strong> and{" "}
+          <strong className="text-foreground">corporate clothing</strong>. From
+          embroidered polo shirts and printed t-shirts to hi-vis jackets, caps
+          and uniforms — we make ordering simple with an online catalogue and
+          no-obligation quote requests.
         </p>
         <p>
-          Whether you&apos;re a developer looking for a clean starting point or a
-          business that needs a custom storefront, this template covers the
-          essentials: product catalog, cart, checkout, search, authentication,
-          wishlist, and more — all built with accessibility, SEO, and
-          performance in mind.
+          We serve customers across {localSeo.serviceAreas.join(", ")} and
+          Greater London. Whether you need a one-off batch for a charity run or
+          ongoing uniform supply for your workforce, our team reviews your
+          artwork, confirms pricing and arranges payment by bank transfer once
+          you are happy to proceed.
         </p>
 
         <h2 className="!mt-12 text-xl font-semibold text-foreground">
-          Built by Epic Design Labs
-        </h2>
-        <p>
-          This starter was created by{" "}
-          <a
-            href="https://epicdesignlabs.com"
-            target="_blank"
-            rel="noopener"
-            className="underline hover:text-foreground"
-          >
-            Epic Design Labs
-          </a>
-          , a design and development studio that helps businesses build
-          high-performing ecommerce experiences. We work with brands of all
-          sizes to design, develop, and optimize online stores that convert.
-        </p>
-
-        <h2 className="!mt-12 text-xl font-semibold text-foreground">
-          What&apos;s Included
+          What we do
         </h2>
         <ul className="list-inside list-disc space-y-2">
-          <li>30+ pages with responsive layouts</li>
-          <li>Product catalog with categories, subcategories, and brands</li>
-          <li>Shopping cart with slide-out drawer</li>
-          <li>Pluggable checkout provider (connect any payment system)</li>
-          <li>Search modal with instant results</li>
-          <li>Wishlist and recently viewed products</li>
-          <li>Authentication with protected routes</li>
-          <li>Full SEO setup (metadata, structured data, sitemap)</li>
-          <li>Accessibility compliant (WCAG best practices)</li>
-          <li>Internationalization ready (next-intl with EN/ES)</li>
-          <li>Theme variables for easy rebranding</li>
+          <li>Screen print &amp; transfer print on workwear</li>
+          <li>Embroidery — chest, back, sleeve &amp; cap</li>
+          <li>Hi-vis &amp; PPE branding for construction &amp; trades</li>
+          <li>Corporate clothing &amp; team uniforms</li>
+          <li>Free online quotes — typical response within 24 hours</li>
         </ul>
 
         <h2 className="!mt-12 text-xl font-semibold text-foreground">
-          Need a Developer?
+          Why choose us in London?
         </h2>
         <p>
-          This template is free to use, modify, and deploy. If you need help
-          customizing it, integrating a payment provider, or building something
-          more complex, our team is here to help.{" "}
-          <Link href="/contact" className="underline hover:text-foreground">
-            Get in touch
+          London businesses search for <em>custom workwear London</em>,{" "}
+          <em>branded clothing London</em> and <em>embroidery London</em> — we
+          are built for exactly that. Configure products on our website, upload
+          your logo, and we handle the rest with clear communication and fair
+          pricing.
+        </p>
+
+        <p>
+          <Link href="/shop" className="font-medium text-foreground underline">
+            Browse our workwear catalogue
+          </Link>
+          {" "}or{" "}
+          <Link href="/contact" className="font-medium text-foreground underline">
+            contact us
           </Link>{" "}
-          or visit{" "}
-          <a
-            href="https://epicdesignlabs.com"
-            target="_blank"
-            rel="noopener"
-            className="underline hover:text-foreground"
-          >
-            epicdesignlabs.com
-          </a>
-          .
+          for help choosing the right garments for your team.
         </p>
       </div>
     </div>

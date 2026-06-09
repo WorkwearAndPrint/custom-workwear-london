@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ProductGrid } from "@/components/products/product-grid"
 import { Pagination } from "@/components/products/pagination"
+import { localSeo } from "@/lib/seo"
 import type { Category, Product, PaginationMeta } from "@/types"
 
 interface CategoryViewProps {
@@ -81,10 +82,16 @@ export function CategoryView({
 
       {/* Header */}
       <div className="mt-2">
-        <h1 className="text-3xl font-bold tracking-tight">{category.name}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">
+          {category.name} — {localSeo.city}
+        </h1>
         {category.description && (
           <p className="mt-2 text-muted-foreground">{category.description}</p>
         )}
+        <p className="mt-2 text-sm text-muted-foreground">
+          Custom print &amp; embroidery on {category.name.toLowerCase()} for
+          Greater London businesses.
+        </p>
         <p className="mt-1 text-sm text-muted-foreground">
           {pagination.total}{" "}
           {pagination.total === 1 ? "product" : "products"}

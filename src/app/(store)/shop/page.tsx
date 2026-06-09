@@ -6,7 +6,7 @@ import { ProductGrid } from "@/components/products/product-grid"
 import { Pagination } from "@/components/products/pagination"
 import { SortDropdown } from "@/components/products/sort-dropdown"
 import type { SortOption } from "@/types"
-import { siteConfig } from "@/lib/config"
+import { buildPageMetadata, localSeo } from "@/lib/seo"
 
 interface ShopPageProps {
   searchParams: Promise<{
@@ -22,13 +22,21 @@ export async function generateMetadata({
 }: ShopPageProps): Promise<Metadata> {
   const params = await searchParams
   const page = Number(params.page) || 1
-  const canonical = page > 1 ? `${siteConfig.url}/shop?page=${page}` : `${siteConfig.url}/shop`
+  const path = page > 1 ? `/shop?page=${page}` : "/shop"
 
-  return {
-    title: "Shop",
-    description: "Browse our full collection of quality products.",
-    alternates: { canonical },
-  }
+  return buildPageMetadata({
+    title:
+      page > 1
+        ? `Workwear Catalogue — Page ${page} | London Custom Print`
+        : "Workwear & Branded Clothing Catalogue — Custom Print London",
+    description:
+      "Browse branded workwear, corporate clothing, t-shirts, polos, hoodies, hi-vis, PPE and more. Custom logo printing & embroidery in London — request a free quote.",
+    path,
+    keywords: [
+      "workwear shop London",
+      "branded clothing catalogue London",
+    ],
+  })
 }
 
 const SORT_OPTIONS: Record<string, SortOption> = {
@@ -76,7 +84,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 "Shop"
               : searchQuery
                 ? `Results for "${searchQuery}"`
-                : "All Products"}
+                : `Workwear & Branded Clothing — ${localSeo.city}`}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {pagination.total} {pagination.total === 1 ? "product" : "products"}

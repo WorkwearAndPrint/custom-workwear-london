@@ -5,27 +5,28 @@
 
 export const siteConfig = {
   // Branding
-  name: "Next.js Ecommerce Starter",
-  tagline: "A free, open-source Next.js ecommerce template.",
+  name: "Custom Workwear London",
+  tagline: "Custom workwear, branded clothing, print & embroidery in London.",
   description:
-    "A free, production-ready Next.js ecommerce starter template built with Tailwind CSS and shadcn/ui. Responsive, accessible, SEO optimized, and ready to connect to any checkout system. Built by Epic Design Labs.",
+    "London custom workwear & branded clothing specialists. Logo printing, embroidery & corporate uniforms for Greater London businesses. Free online quotes.",
 
   // Announcement bar (set to "" to hide)
-  announcement: "Free shipping on all orders over $75 — Shop now!",
+  announcement:
+    "Custom workwear & branded clothing in London — request a quote online, reply within 24 hours",
 
   // URLs
-  url: process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_BASE_URL ?? "https://customworkwearlondon.co.uk",
 
-  // Contact
+  // Contact — London NAP (update with your real address)
   contact: {
-    email: "support@epicdesignlabs.com",
-    phone: "",
+    email: "info@customworkwearlondon.co.uk",
+    phone: "020 7946 0000",
     address: {
-      street: "",
+      street: "London",
       suite: "",
-      city: "",
-      state: "",
-      zip: "",
+      city: "London",
+      state: "Greater London",
+      zip: "EC1A 1BB",
     },
   },
 
@@ -39,12 +40,12 @@ export const siteConfig = {
   },
 
   // Shipping
-  freeShippingThreshold: 7500, // in cents ($75.00)
-  taxRate: 0.08, // 8%
+  freeShippingThreshold: 7500, // in pence (£75.00)
+  taxRate: 0.2, // 20% VAT
 
   // Currency & locale
-  currency: "USD",
-  locale: "en-US",
+  currency: "GBP",
+  locale: "en-GB",
 
   // Legal
   copyrightYear: new Date().getFullYear(),

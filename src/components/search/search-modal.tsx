@@ -1,24 +1,23 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react"
+import { useState, useEffect, useCallback, useRef, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Search, X, ArrowRight } from "lucide-react"
+import { Search, X, ArrowRight, FolderOpen } from "lucide-react"
 import { StarRating } from "@/components/products/star-rating"
+import { getProductFromPrice } from "@/lib/quote-pricing"
 import { formatPrice } from "@/lib/utils"
 import { PLACEHOLDER_IMAGE } from "@/lib/constants"
-import type { Product } from "@/types"
-import data from "@/data/products.json"
-
-const allProducts = data.products as Product[]
+import { allCatalogProducts as allProducts } from "@/data/catalog"
+import { categories } from "@/data/categories"
 
 const popularSearches = [
-  "Headphones",
-  "Coffee",
-  "Leather",
-  "Wireless",
-  "Organic",
-  "Candle",
+  "T-Shirt",
+  "Polo",
+  "Hoodie",
+  "Hi-Vis",
+  "Jacket",
+  "Cap",
 ]
 
 interface SearchModalProps {
@@ -31,15 +30,34 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const modalRef = useRef<HTMLDivElement>(null)
 
-  const results = query.trim().length > 0
-    ? allProducts.filter(
+  const normalizedQuery = query.trim().toLowerCase()
+
+  const { productResults, categoryResults } = useMemo(() => {
+    if (!normalizedQuery) {
+      return { productResults: [], categoryResults: [] }
+    }
+
+    const productResults = allProducts
+      .filter(
         (p) =>
           p.status === "active" &&
-          (p.name.toLowerCase().includes(query.toLowerCase()) ||
-            p.description.toLowerCase().includes(query.toLowerCase()) ||
-            p.tags.some((t) => t.toLowerCase().includes(query.toLowerCase())))
-      ).slice(0, 6)
-    : []
+          (p.name.toLowerCase().includes(normalizedQuery) ||
+            p.description.toLowerCase().includes(normalizedQuery) ||
+            p.tags.some((t) => t.toLowerCase().includes(normalizedQuery)))
+      )
+      .slice(0, 6)
+
+    const categoryResults = categories
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(normalizedQuery) ||
+          c.description.toLowerCase().includes(normalizedQuery) ||
+          c.slug.includes(normalizedQuery)
+      )
+      .slice(0, 4)
+
+    return { productResults, categoryResults }
+  }, [normalizedQuery])
 
   const handleClose = useCallback(() => {
     setQuery("")
@@ -56,7 +74,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") handleClose()
 
-      // Focus trap
       if (e.key === "Tab" && modalRef.current) {
         const focusable = modalRef.current.querySelectorAll<HTMLElement>(
           'a[href], button, input, [tabindex]:not([tabindex="-1"])'
@@ -85,20 +102,24 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   if (!isOpen) return null
 
-  const hasQuery = query.trim().length > 0
+  const hasQuery = normalizedQuery.length > 0
+  const hasResults = productResults.length > 0 || categoryResults.length > 0
 
   return (
     <div className="fixed inset-0 z-[100]">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/40 backdrop-blur-sm"
         onClick={handleClose}
       />
 
-      {/* Modal */}
-      <div ref={modalRef} className="relative mx-auto mt-[10vh] w-full max-w-2xl px-4" role="dialog" aria-modal="true" aria-label="Search products">
+      <div
+        ref={modalRef}
+        className="relative mx-auto mt-[10vh] w-full max-w-2xl px-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search products"
+      >
         <div className="overflow-hidden rounded-xl bg-white shadow-2xl">
-          {/* Input */}
           <div className="flex items-center border-b px-4">
             <Search className="h-5 w-5 shrink-0 text-muted-foreground" />
             <input
@@ -106,8 +127,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search products..."
-              aria-label="Search products"
+              placeholder="Search products and categories..."
+              aria-label="Search products and categories"
               className="flex-1 border-0 bg-transparent px-4 py-4 text-lg outline-none placeholder:text-muted-foreground/60"
             />
             {hasQuery ? (
@@ -125,44 +146,79 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             )}
           </div>
 
-          {/* Results */}
           <div className="max-h-[60vh] overflow-y-auto">
-            {hasQuery && results.length > 0 && (
+            {hasQuery && hasResults && (
               <div className="p-2">
-                {results.map((product) => {
-                  const variant = product.variants[0]
-                  return (
-                    <Link
-                      key={product.id}
-                      href={`/${product.slug}`}
-                      onClick={handleClose}
-                      className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-neutral-50"
-                    >
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-neutral-100">
-                        <Image
-                          src={product.images[0]?.url ?? PLACEHOLDER_IMAGE}
-                          alt={product.images[0]?.alt ?? product.name}
-                          fill
-                          className="object-cover"
-                          sizes="56px"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate">
-                          {product.name}
-                        </p>
-                        <StarRating
-                          rating={product.rating}
-                          reviewCount={product.reviewCount}
-                          size="sm"
-                        />
-                      </div>
-                      <span className="shrink-0 text-sm font-medium">
-                        {variant && formatPrice(variant.price, variant.currency)}
-                      </span>
-                    </Link>
-                  )
-                })}
+                {categoryResults.length > 0 && (
+                  <div className="mb-2">
+                    <p className="px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Categories
+                    </p>
+                    {categoryResults.map((category) => (
+                      <Link
+                        key={category.id}
+                        href={`/${category.slug}`}
+                        onClick={handleClose}
+                        className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-neutral-50"
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-neutral-100">
+                          <FolderOpen className="h-4 w-4 text-muted-foreground" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium">{category.name}</p>
+                          <p className="truncate text-xs text-muted-foreground">
+                            {category.parentId ? "Subcategory" : "Category"}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {productResults.length > 0 && (
+                  <div>
+                    <p className="px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Products
+                    </p>
+                    {productResults.map((product) => {
+                      const variant = product.variants[0]
+                      return (
+                        <Link
+                          key={product.id}
+                          href={`/${product.slug}`}
+                          onClick={handleClose}
+                          className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-neutral-50"
+                        >
+                          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-neutral-100">
+                            <Image
+                              src={product.images[0]?.url ?? PLACEHOLDER_IMAGE}
+                              alt={product.images[0]?.alt ?? product.name}
+                              fill
+                              className="object-cover"
+                              sizes="56px"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium">{product.name}</p>
+                            <StarRating
+                              rating={product.rating}
+                              reviewCount={product.reviewCount}
+                              size="sm"
+                            />
+                          </div>
+                          <span className="shrink-0 text-sm font-medium">
+                            {variant &&
+                              formatPrice(
+                                getProductFromPrice(product),
+                                variant.currency
+                              )}
+                          </span>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                )}
+
                 <Link
                   href={`/search?q=${encodeURIComponent(query)}`}
                   onClick={handleClose}
@@ -174,7 +230,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
             )}
 
-            {hasQuery && results.length === 0 && (
+            {hasQuery && !hasResults && (
               <div className="px-4 py-12 text-center">
                 <p className="text-sm text-muted-foreground">
                   No results for &quot;{query}&quot;
@@ -185,7 +241,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             {!hasQuery && (
               <div className="p-4">
                 <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Popular Searches
+                  Popular searches
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {popularSearches.map((term) => (

@@ -91,6 +91,12 @@ export interface Product {
   categoryIds: string[]
   tags: string[]
   variants: ProductVariant[]
+  /** Clothes2Order manufacturer reference when imported from C2O CSV */
+  manufacturerCode?: string
+  /** Decoration positions allowed for this garment (C2O import) */
+  allowedPositionIds?: string[]
+  /** Print and/or embroidery allowed for this garment (C2O Allowed Customisations) */
+  allowedDecorationTechniques?: ("print" | "embroidery")[]
   rating: number
   reviewCount: number
   featured: boolean

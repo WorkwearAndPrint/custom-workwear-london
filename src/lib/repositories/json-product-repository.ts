@@ -6,9 +6,8 @@ import type {
   PaginationParams,
   PaginatedResult,
 } from "@/types"
-import data from "@/data/products.json"
-
-const products = data.products as Product[]
+import { categories as allCategories } from "@/data/categories"
+import { allCatalogProducts as products } from "@/data/catalog"
 
 function applyFilters(items: Product[], filters?: ProductFilters): Product[] {
   if (!filters) return items
@@ -16,7 +15,7 @@ function applyFilters(items: Product[], filters?: ProductFilters): Product[] {
   let result = items.filter((p) => p.status === "active")
 
   if (filters.category) {
-    const category = data.categories.find((c) => c.slug === filters.category)
+    const category = allCategories.find((c) => c.slug === filters.category)
     if (category) {
       result = result.filter((p) => p.categoryIds.includes(category.id))
     }
@@ -135,7 +134,7 @@ export const jsonProductRepository: ProductRepository = {
   },
 
   async getByCategory(categorySlug, pagination) {
-    const category = data.categories.find((c) => c.slug === categorySlug)
+    const category = allCategories.find((c) => c.slug === categorySlug)
     if (!category) return paginate([], pagination)
 
     const categoryProducts = products.filter(

@@ -5,64 +5,84 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { buildPageMetadata } from "@/lib/seo"
+import { faqPageJsonLd } from "@/lib/structured-data"
+import { siteConfig } from "@/lib/config"
+import { localSeo } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Frequently asked questions about orders, shipping, returns, and more.",
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: "FAQ — Custom Workwear & Branded Clothing London",
+  description:
+    "Frequently asked questions about custom workwear, branded clothing, logo printing and embroidery in London. Quotes, turnaround, areas covered & more.",
+  path: "/faq",
+  keywords: ["workwear FAQ London", "branded clothing questions London"],
+})
 
 const faqs = [
   {
-    question: "How long does shipping take?",
-    answer:
-      "Standard shipping typically takes 5-7 business days. Express shipping is available at checkout and delivers within 2-3 business days.",
+    question: "Do you supply custom workwear in London?",
+    answer: `Yes. ${siteConfig.name} supplies branded workwear and corporate clothing with custom print and embroidery for London businesses, schools, trades and events. Browse our online catalogue and send a free quote request.`,
   },
   {
-    question: "What is your return policy?",
-    answer:
-      "We offer a 30-day return policy on all items. Products must be in their original condition with tags attached. Visit our returns page for more details.",
+    question: "What areas of London do you cover?",
+    answer: `We serve ${localSeo.serviceAreas.join(", ")} and across Greater London. Whether you are in Westminster, Camden, Southwark, Greenwich or Croydon, we can supply and brand your workwear.`,
   },
   {
-    question: "Do you ship internationally?",
+    question: "How do I get a quote for custom print or embroidery?",
     answer:
-      "Yes, we ship to most countries worldwide. International shipping rates and delivery times vary by destination. You can see the exact cost at checkout.",
+      "Choose a product on our website, select colours and sizes, add your print or embroidery positions, upload your logo, and submit the quote form. We email you back with a confirmed price — no payment is taken on the website.",
   },
   {
-    question: "How can I track my order?",
+    question: "What is the minimum order quantity?",
     answer:
-      "Once your order ships, you'll receive a confirmation email with a tracking number. You can also track your order from your account dashboard.",
+      "Minimum quantities depend on the garment and decoration type. Configure your order online and we will confirm MOQ and pricing in your quote. We accommodate small runs and bulk corporate orders.",
   },
   {
-    question: "What payment methods do you accept?",
+    question: "How long does workwear printing take?",
     answer:
-      "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and Apple Pay. All transactions are secured with SSL encryption.",
+      "Turnaround varies by product and quantity. After you accept your quote and we approve your artwork, we will confirm a lead time — typically 5–10 working days for standard print and embroidery orders in London.",
   },
   {
-    question: "How do I contact customer support?",
+    question: "What file format should my logo be?",
     answer:
-      "You can reach us via our contact page, email us at support@store.com, or call (555) 123-4567. Our support team is available Monday through Friday, 9am to 5pm EST.",
+      "We accept PNG, JPEG, SVG and PDF. Vector files (SVG, PDF) give the best results for embroidery and large prints. Our team will review your artwork and advise if any adjustments are needed.",
   },
   {
-    question: "Can I change or cancel my order?",
+    question: "Do you offer hi-vis workwear with logos?",
     answer:
-      "You can modify or cancel your order within 1 hour of placing it. After that, please contact our support team and we'll do our best to accommodate your request.",
+      "Yes. We supply hi-vis jackets, polos, trousers and vests with your company branding — popular with construction, logistics and facilities teams across London and Greater London.",
   },
   {
-    question: "Do you offer gift cards?",
+    question: "How do I pay for my order?",
     answer:
-      "Yes! Digital gift cards are available in denominations of $25, $50, $100, and $200. They're delivered instantly via email and never expire.",
+      "After we confirm your quote by email, payment is arranged by bank transfer. We do not process card payments on the website — this keeps our quote process simple and personal.",
+  },
+  {
+    question: "Can you embroider as well as print?",
+    answer:
+      "Absolutely. We offer both screen/transfer print and embroidery on chest, back, sleeves and caps. Select your technique when configuring each position on the product page.",
+  },
+  {
+    question: `How can I contact ${siteConfig.name}?`,
+    answer: `Email us at ${localSeo.email}${siteConfig.contact.phone ? ` or call ${siteConfig.contact.phone}` : ""}. Visit our contact page for enquiries about corporate uniforms, trade accounts and repeat orders.`,
   },
 ]
 
 export default function FAQPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqPageJsonLd(faqs)),
+        }}
+      />
       <h1 className="text-3xl font-bold tracking-tight">
         Frequently Asked Questions
       </h1>
       <p className="mt-4 text-muted-foreground">
-        Find answers to common questions about our products, shipping, and
-        policies.
+        Answers about custom workwear, branded clothing, logo printing and
+        embroidery in {localSeo.city}.
       </p>
 
       <Accordion className="mt-8">
@@ -77,20 +97,6 @@ export default function FAQPage() {
           </AccordionItem>
         ))}
       </Accordion>
-
-      <div className="mt-12 rounded-lg border bg-neutral-50 p-6 text-center">
-        <h2 className="text-lg font-semibold">Still have questions?</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Can&apos;t find what you&apos;re looking for? Our support team is
-          happy to help.
-        </p>
-        <a
-          href="/contact"
-          className="mt-4 inline-block text-sm font-medium underline hover:text-foreground"
-        >
-          Contact Support
-        </a>
-      </div>
     </div>
   )
 }

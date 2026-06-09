@@ -4,6 +4,14 @@ import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages } from "next-intl/server"
 import { Toaster } from "sonner"
 import { siteConfig } from "@/lib/config"
+import { defaultDescription, defaultTitle, primaryKeywords } from "@/lib/seo"
+import {
+  localBusinessJsonLd,
+  organizationJsonLd,
+  serviceJsonLd,
+  websiteJsonLd,
+} from "@/lib/structured-data"
+import { SeoKeywordsAssistive } from "@/components/seo/local-seo-block"
 import "./globals.css"
 
 const inter = Inter({
@@ -12,37 +20,36 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${siteConfig.name} London`,
+  },
+  description: defaultDescription,
+  keywords: [...primaryKeywords],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "Workwear printing and embroidery",
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     locale: siteConfig.locale.replace("-", "_"),
+    title: defaultTitle,
+    description: defaultDescription,
+    url: siteConfig.url,
   },
+  twitter: { card: "summary_large_image", title: defaultTitle, description: defaultDescription },
 }
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-}
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${siteConfig.url}/search?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
-}
+const globalJsonLd = [
+  organizationJsonLd(),
+  localBusinessJsonLd(),
+  websiteJsonLd(),
+  serviceJsonLd(),
+]
 
 export default async function RootLayout({
   children,
@@ -58,9 +65,10 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
+            __html: JSON.stringify(globalJsonLd),
           }}
         />
+        <SeoKeywordsAssistive />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

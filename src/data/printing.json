@@ -1,0 +1,559 @@
+{
+  "positions": [
+    {
+      "id": "above-left-pocket",
+      "label": "Above Left Pocket",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "above-right-pocket",
+      "label": "Above Right Pocket",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bottom-left",
+      "label": "Bottom Left",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bottom-right",
+      "label": "Bottom Right",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-chest",
+      "label": "Centre Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "hem-bottom-left",
+      "label": "HEM-Bottom Left",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "hem-bottom-right",
+      "label": "HEM-Bottom Right",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-left-chest",
+      "label": "Inner Left Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-right-chest",
+      "label": "Inner Right Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-chest",
+      "label": "Left Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-pocket",
+      "label": "Left Pocket",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-collar",
+      "label": "Left-Collar-Tip",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-chest",
+      "label": "Right Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-pocket",
+      "label": "Right Pocket",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-collar",
+      "label": "Right-Collar-Tip",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "top-chest",
+      "label": "Top Chest",
+      "zone": "front",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "back-bottom-left",
+      "label": "Back Bottom Left",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "back-bottom-right",
+      "label": "Back Bottom Right",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bottom-back",
+      "label": "Bottom Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "back-large",
+      "label": "Centre Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-bottom-back",
+      "label": "Inner Bottom Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-centre-back",
+      "label": "Inner Centre Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-shoulder-blades",
+      "label": "Inner Shoulder Blades",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-top-back",
+      "label": "Inner Top Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inside-back-label",
+      "label": "Inside Back Label",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "shoulder-blades",
+      "label": "Shoulder Blades",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "upper-back",
+      "label": "Top Back",
+      "zone": "back",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "hem-sleeve-left",
+      "label": "HEM-Sleeve Left",
+      "zone": "left",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-left-sleeve",
+      "label": "Inner Left Sleeve",
+      "zone": "left",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-sleeve",
+      "label": "Left Sleeve",
+      "zone": "left",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-sleeve-cuff",
+      "label": "SLEEVE-Cuff-Left",
+      "zone": "left",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "hem-sleeve-right",
+      "label": "HEM Sleeve Right",
+      "zone": "right",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "inner-right-sleeve",
+      "label": "Inner Right Sleeve",
+      "zone": "right",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-sleeve",
+      "label": "Right Sleeve",
+      "zone": "right",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-sleeve-cuff",
+      "label": "SLEEVE-Cuff-Right",
+      "zone": "right",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "back-of-cap",
+      "label": "Back-Of-Cap",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bucket-hat-front",
+      "label": "Bucket Hat Front",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bucket-hat-peak",
+      "label": "Bucket Hat Peak",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "front-of-hat",
+      "label": "Front of Hat",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "front-of-cap-3d",
+      "label": "Front-of-Cap-3D-EMB",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-side-cap",
+      "label": "Left-Side-Of-Cap",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-side-cap",
+      "label": "Right-Side-Of-Cap",
+      "zone": "cap",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "front-of-bag",
+      "label": "Front of Bag",
+      "zone": "bag",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "rear-of-bag",
+      "label": "Rear of Bag",
+      "zone": "bag",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-left-leg-down",
+      "label": "Centre Left Leg, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-left-leg-up",
+      "label": "Centre Left Leg, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-left-leg-stacked",
+      "label": "Centre Left Leg, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-right-leg-stacked",
+      "label": "Centre Right  Leg, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-right-leg-down",
+      "label": "Centre Right Leg, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-right-leg-up",
+      "label": "Centre Right Leg, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-left-leg-down",
+      "label": "Cuff Left Leg, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-left-leg-up",
+      "label": "Cuff Left Leg, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-left-leg-stacked",
+      "label": "Cuff Left Leg, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-right-leg-down",
+      "label": "Cuff Right Leg, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-right-leg-up",
+      "label": "Cuff Right Leg, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "cuff-right-leg-stacked",
+      "label": "Cuff Right Leg, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-pocket-down",
+      "label": "Left Pocket, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-pocket-up",
+      "label": "Left Pocket, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-pocket-stacked",
+      "label": "Left Pocket, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-pocket-down",
+      "label": "Right Pocket, Sentence Down",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-pocket-up",
+      "label": "Right Pocket, Sentence Up",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-pocket-stacked",
+      "label": "Right Pocket, Stacked",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "shorts-bottom-left",
+      "label": "Shorts Bottom Left",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "shorts-bottom-right",
+      "label": "Shorts Bottom Right",
+      "zone": "leg",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bottom-left-towel",
+      "label": "Bottom Left Towel",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "bottom-right-towel",
+      "label": "Bottom Right Towel",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-bottom-towel",
+      "label": "Centre Bottom Towel",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-chest-toy",
+      "label": "Centre Chest Toy",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-mask",
+      "label": "Centre Mask",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "centre-towel",
+      "label": "Centre Towel",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "custom-spo",
+      "label": "Custom see SPO",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "front-of-mug",
+      "label": "Front of Mug",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "front-of-tie",
+      "label": "Front of Tie",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "full-wrap-around-mug",
+      "label": "Full Wrap Around Mug",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "left-side-mask",
+      "label": "Left Side Mask",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "promotional-location",
+      "label": "Promotional-Location",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "rear-of-mug",
+      "label": "Rear of Mug",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "right-side-mask",
+      "label": "Right Side Mask",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    },
+    {
+      "id": "towel-centre-hood",
+      "label": "TOWEL-Centre-Hood",
+      "zone": "other",
+      "printPrice": 475,
+      "embroideryPrice": 549
+    }
+  ],
+  "minQuantity": 1,
+  "currency": "GBP"
+}

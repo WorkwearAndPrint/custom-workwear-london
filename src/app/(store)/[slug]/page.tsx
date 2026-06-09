@@ -4,9 +4,19 @@ import { productRepository, categoryRepository, brandRepository } from "@/lib/re
 import { ProductDetailView } from "./product-detail-view"
 import { CategoryView } from "./category-view"
 import { BrandView } from "./brand-view"
+import { getProductFromPrice } from "@/lib/quote-pricing"
 import { formatPrice } from "@/lib/utils"
 import { siteConfig } from "@/lib/config"
+import {
+  buildPageMetadata,
+  categoryMetaDescription,
+  categoryMetaTitle,
+  productMetaDescription,
+  productMetaTitle,
+} from "@/lib/seo"
 import data from "@/data/products.json"
+import { categories as allCategories } from "@/data/categories"
+import { allCatalogProducts } from "@/data/catalog"
 
 interface SlugPageProps {
   params: Promise<{ slug: string }>
@@ -18,10 +28,10 @@ interface SlugPageProps {
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  const productSlugs = data.products
+  const productSlugs = allCatalogProducts
     .filter((p) => p.status === "active")
     .map((p) => ({ slug: p.slug }))
-  const categorySlugs = data.categories.map((c) => ({ slug: c.slug }))
+  const categorySlugs = allCategories.map((c) => ({ slug: c.slug }))
   const brandSlugs = (data as { brands?: { slug: string }[] }).brands?.map(
     (b) => ({ slug: b.slug })
   ) ?? []
@@ -37,42 +47,40 @@ export async function generateMetadata({
   const product = await productRepository.getBySlug(slug)
   if (product) {
     const variant = product.variants[0]
-    const price = variant ? formatPrice(variant.price, variant.currency) : ""
+    const fromPrice = getProductFromPrice(product)
+    const price = variant ? formatPrice(fromPrice, variant.currency) : ""
     return {
-      title: product.name,
-      description: product.description,
-      alternates: { canonical: `/${product.slug}` },
-      openGraph: {
-        title: product.name,
-        description: product.description,
-        type: "website",
-        url: `${siteConfig.url}/${product.slug}`,
-        images: product.images[0]
-          ? [{ url: product.images[0].url, alt: product.images[0].alt }]
-          : [],
-      },
+      ...buildPageMetadata({
+        title: productMetaTitle(product.name),
+        description: productMetaDescription(product.name),
+        path: `/${product.slug}`,
+        keywords: [
+          `${product.name} London`,
+          `custom ${product.name.toLowerCase()} printing`,
+        ],
+        ogImage: product.images[0]?.url,
+      }),
       other: {
         "product:price:amount": variant
-          ? String(variant.price / 100)
+          ? String(fromPrice / 100)
           : "",
-        "product:price:currency": variant?.currency ?? "USD",
+        "product:price:currency": variant?.currency ?? "GBP",
       },
     }
   }
 
   const category = await categoryRepository.getBySlug(slug)
   if (category) {
-    return {
-      title: category.name,
-      description: category.description,
-      alternates: { canonical: `/${category.slug}` },
-      openGraph: {
-        title: category.name,
-        description: category.description,
-        type: "website",
-        url: `${siteConfig.url}/${category.slug}`,
-      },
-    }
+    return buildPageMetadata({
+      title: categoryMetaTitle(category.name),
+      description: categoryMetaDescription(category.name),
+      path: `/${category.slug}`,
+      keywords: [
+        `${category.name} London`,
+        `branded ${category.name.toLowerCase()} London`,
+        "custom workwear",
+      ],
+    })
   }
 
   const brand = await brandRepository.getBySlug(slug)

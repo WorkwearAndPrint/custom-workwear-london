@@ -4,11 +4,14 @@ import { Search } from "lucide-react"
 import { productRepository } from "@/lib/repositories"
 import { ProductGrid } from "@/components/products/product-grid"
 import { Pagination } from "@/components/products/pagination"
+import { buildPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Search",
-  description: "Search our product catalog.",
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: "Search Workwear & Branded Clothing — London",
+  description:
+    "Search our workwear and branded clothing catalogue — t-shirts, polos, hi-vis, jackets and more. Custom print & embroidery in London.",
+  path: "/search",
+})
 
 interface SearchPageProps {
   searchParams: Promise<{ q?: string; page?: string }>

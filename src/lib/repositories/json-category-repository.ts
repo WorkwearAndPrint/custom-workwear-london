@@ -1,7 +1,5 @@
 import type { Category, CategoryRepository } from "@/types"
-import data from "@/data/products.json"
-
-const categories = data.categories as Category[]
+import { categories } from "@/data/categories"
 
 export const jsonCategoryRepository: CategoryRepository & {
   getChildren(parentId: string): Promise<Category[]>
