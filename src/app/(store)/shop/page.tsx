@@ -27,14 +27,14 @@ export async function generateMetadata({
   return buildPageMetadata({
     title:
       page > 1
-        ? `Workwear Catalogue — Page ${page} | London Custom Print`
-        : "Workwear & Branded Clothing Catalogue — Custom Print London",
+        ? `Workwear Catalogue — Page ${page} | Farnborough Custom Print`
+        : "Workwear & Branded Clothing Catalogue — Custom Print Farnborough",
     description:
-      "Browse branded workwear, corporate clothing, t-shirts, polos, hoodies, hi-vis, PPE and more. Custom logo printing & embroidery in London — request a free quote.",
+      "Browse branded workwear, corporate clothing, t-shirts, polos, hoodies, hi-vis, PPE and more. Custom logo printing & embroidery in Farnborough, Hampshire — request a free quote.",
     path,
     keywords: [
-      "workwear shop London",
-      "branded clothing catalogue London",
+      "workwear shop Farnborough",
+      "branded clothing catalogue Hampshire",
     ],
   })
 }

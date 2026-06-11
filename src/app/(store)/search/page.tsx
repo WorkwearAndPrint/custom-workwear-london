@@ -7,9 +7,9 @@ import { Pagination } from "@/components/products/pagination"
 import { buildPageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Search Workwear & Branded Clothing — London",
+  title: "Search Workwear & Branded Clothing — Farnborough",
   description:
-    "Search our workwear and branded clothing catalogue — t-shirts, polos, hi-vis, jackets and more. Custom print & embroidery in London.",
+    "Search our workwear and branded clothing catalogue — t-shirts, polos, hi-vis, jackets and more. Custom print & embroidery in Farnborough, Hampshire.",
   path: "/search",
 })
 

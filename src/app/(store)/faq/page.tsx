@@ -11,21 +11,21 @@ import { siteConfig } from "@/lib/config"
 import { localSeo } from "@/lib/seo"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "FAQ — Custom Workwear & Branded Clothing London",
+  title: "FAQ — Custom Workwear & Branded Clothing Farnborough",
   description:
-    "Frequently asked questions about custom workwear, branded clothing, logo printing and embroidery in London. Quotes, turnaround, areas covered & more.",
+    "Frequently asked questions about custom workwear, branded clothing, logo printing and embroidery in Farnborough, Hampshire. Quotes, turnaround, areas covered & more.",
   path: "/faq",
-  keywords: ["workwear FAQ London", "branded clothing questions London"],
+  keywords: ["workwear FAQ Farnborough", "branded clothing questions Hampshire"],
 })
 
 const faqs = [
   {
-    question: "Do you supply custom workwear in London?",
-    answer: `Yes. ${siteConfig.name} supplies branded workwear and corporate clothing with custom print and embroidery for London businesses, schools, trades and events. Browse our online catalogue and send a free quote request.`,
+    question: "Do you supply custom workwear in Farnborough?",
+    answer: `Yes. ${siteConfig.name} is based in Farnborough, Hampshire and supplies branded workwear and corporate clothing with custom print and embroidery for local businesses, schools, trades and events. Browse our online catalogue and send a free quote request.`,
   },
   {
-    question: "What areas of London do you cover?",
-    answer: `We serve ${localSeo.serviceAreas.join(", ")} and across Greater London. Whether you are in Westminster, Camden, Southwark, Greenwich or Croydon, we can supply and brand your workwear.`,
+    question: "What areas do you cover besides Farnborough?",
+    answer: `We serve ${localSeo.serviceAreas.join(", ")} and the wider South East. Whether you are in Aldershot, Fleet, Camberley, Basingstoke, Guildford or Surrey, we can supply and brand your workwear.`,
   },
   {
     question: "How do I get a quote for custom print or embroidery?",
@@ -40,7 +40,7 @@ const faqs = [
   {
     question: "How long does workwear printing take?",
     answer:
-      "Turnaround varies by product and quantity. After you accept your quote and we approve your artwork, we will confirm a lead time — typically 5–10 working days for standard print and embroidery orders in London.",
+      "Turnaround varies by product and quantity. After you accept your quote and we approve your artwork, we will confirm a lead time — typically 5–10 working days for standard print and embroidery orders in Hampshire.",
   },
   {
     question: "What file format should my logo be?",
@@ -50,7 +50,7 @@ const faqs = [
   {
     question: "Do you offer hi-vis workwear with logos?",
     answer:
-      "Yes. We supply hi-vis jackets, polos, trousers and vests with your company branding — popular with construction, logistics and facilities teams across London and Greater London.",
+      "Yes. We supply hi-vis jackets, polos, trousers and vests with your company branding — popular with construction, logistics and facilities teams across Farnborough and Hampshire.",
   },
   {
     question: "How do I pay for my order?",
@@ -82,7 +82,7 @@ export default function FAQPage() {
       </h1>
       <p className="mt-4 text-muted-foreground">
         Answers about custom workwear, branded clothing, logo printing and
-        embroidery in {localSeo.city}.
+        embroidery in {localSeo.city}, {localSeo.county}.
       </p>
 
       <Accordion className="mt-8">

@@ -90,7 +90,7 @@ export function CategoryView({
         )}
         <p className="mt-2 text-sm text-muted-foreground">
           Custom print &amp; embroidery on {category.name.toLowerCase()} for
-          Greater London businesses.
+          Hampshire, Surrey &amp; Berkshire businesses.
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
           {pagination.total}{" "}

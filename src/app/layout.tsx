@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: defaultTitle,
-    template: `%s | ${siteConfig.name} London`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: defaultDescription,
   keywords: [...primaryKeywords],

@@ -34,7 +34,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
       <PageHeader
         title={`Contact ${siteConfig.name}`}
-        description={`Get in touch for custom workwear, branded clothing, logo printing and embroidery in ${localSeo.city}. Quotes for Greater London businesses.`}
+        description={`Get in touch for custom workwear, branded clothing, logo printing and embroidery in ${localSeo.city}, ${localSeo.county}. Quotes for Hampshire, Surrey & Berkshire.`}
       />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-3">

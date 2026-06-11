@@ -4,10 +4,10 @@ import { siteConfig } from "@/lib/config"
 import { localSeo } from "@/lib/seo"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Contact — Custom Workwear & Branded Clothing London`,
-  description: `Contact ${siteConfig.name} for custom workwear and branded clothing quotes in London. Logo printing, embroidery & uniforms — ${localSeo.email}.`,
+  title: `Contact — Custom Workwear & Branded Clothing Farnborough`,
+  description: `Contact ${siteConfig.name} for custom workwear and branded clothing quotes in Farnborough, Hampshire. Logo printing, embroidery & uniforms — ${localSeo.email}.`,
   path: "/contact",
-  keywords: ["contact workwear London", "branded clothing quote London"],
+  keywords: ["contact workwear Farnborough", "branded clothing quote Hampshire"],
 })
 
 export default function ContactLayout({

@@ -5,10 +5,10 @@ import { buildPageMetadata } from "@/lib/seo"
 import { localSeo } from "@/lib/seo"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `About Us — Custom Workwear & Branded Clothing London`,
-  description: `Learn about ${siteConfig.name} — London's trusted supplier for custom workwear, branded clothing, logo printing and embroidery across Greater London.`,
+  title: `About Us — Custom Workwear & Branded Clothing Farnborough`,
+  description: `Learn about ${siteConfig.name} — Farnborough's trusted supplier for custom workwear, branded clothing, logo printing and embroidery across Hampshire, Surrey and Berkshire.`,
   path: "/about",
-  keywords: ["about workwear London", "branded clothing company London"],
+  keywords: ["about workwear Farnborough", "branded clothing company Hampshire"],
 })
 
 export default function AboutPage() {
@@ -18,15 +18,15 @@ export default function AboutPage() {
         About {siteConfig.name}
       </h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        Your London partner for custom workwear, branded clothing, logo printing
+        Your Farnborough partner for custom workwear, branded clothing, logo printing
         and embroidery.
       </p>
 
       <div className="mt-8 space-y-6 text-muted-foreground">
         <p>
           Based in <strong className="text-foreground">{localSeo.city}</strong>
-          , {siteConfig.name} helps businesses, trades, schools and events teams
-          look professional with{" "}
+          , {localSeo.county}, {siteConfig.name} helps businesses, trades, schools
+          and events teams look professional with{" "}
           <strong className="text-foreground">branded workwear</strong> and{" "}
           <strong className="text-foreground">corporate clothing</strong>. From
           embroidered polo shirts and printed t-shirts to hi-vis jackets, caps
@@ -34,8 +34,8 @@ export default function AboutPage() {
           no-obligation quote requests.
         </p>
         <p>
-          We serve customers across {localSeo.serviceAreas.join(", ")} and
-          Greater London. Whether you need a one-off batch for a charity run or
+          We serve customers across {localSeo.serviceAreas.join(", ")} and the
+          wider South East. Whether you need a one-off batch for a charity run or
           ongoing uniform supply for your workforce, our team reviews your
           artwork, confirms pricing and arranges payment by bank transfer once
           you are happy to proceed.
@@ -53,14 +53,14 @@ export default function AboutPage() {
         </ul>
 
         <h2 className="!mt-12 text-xl font-semibold text-foreground">
-          Why choose us in London?
+          Why choose us in Farnborough?
         </h2>
         <p>
-          London businesses search for <em>custom workwear London</em>,{" "}
-          <em>branded clothing London</em> and <em>embroidery London</em> — we
-          are built for exactly that. Configure products on our website, upload
-          your logo, and we handle the rest with clear communication and fair
-          pricing.
+          Local businesses search for <em>custom workwear Farnborough</em>,{" "}
+          <em>branded clothing Hampshire</em> and <em>embroidery Farnborough</em>{" "}
+          — we are built for exactly that. Configure products on our website,
+          upload your logo, and we handle the rest with clear communication and
+          fair pricing.
         </p>
 
         <p>

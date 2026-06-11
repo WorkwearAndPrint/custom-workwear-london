@@ -5,28 +5,28 @@
 
 export const siteConfig = {
   // Branding
-  name: "Custom Workwear London",
-  tagline: "Custom workwear, branded clothing, print & embroidery in London.",
+  name: "Custom Workwear Farnborough",
+  tagline: "Custom workwear, branded clothing, print & embroidery in Farnborough.",
   description:
-    "London custom workwear & branded clothing specialists. Logo printing, embroidery & corporate uniforms for Greater London businesses. Free online quotes.",
+    "Farnborough custom workwear & branded clothing specialists. Logo printing, embroidery & corporate uniforms for Hampshire, Surrey & Berkshire. Free online quotes.",
 
   // Announcement bar (set to "" to hide)
   announcement:
-    "Custom workwear & branded clothing in London — request a quote online, reply within 24 hours",
+    "Custom workwear & branded clothing in Farnborough — request a quote online, reply within 24 hours",
 
   // URLs
-  url: process.env.NEXT_PUBLIC_BASE_URL ?? "https://customworkwearlondon.co.uk",
+  url: process.env.NEXT_PUBLIC_BASE_URL ?? "https://customworkwearfarnborough.com",
 
-  // Contact — London NAP (update with your real address)
+  // Contact — Farnborough NAP (update with your real address)
   contact: {
-    email: "info@customworkwearlondon.co.uk",
-    phone: "020 7946 0000",
+    email: "info@customworkwearfarnborough.com",
+    phone: "01252 000 000",
     address: {
-      street: "London",
+      street: "Farnborough Business Park",
       suite: "",
-      city: "London",
-      state: "Greater London",
-      zip: "EC1A 1BB",
+      city: "Farnborough",
+      state: "Hampshire",
+      zip: "GU14 6XX",
     },
   },
 

@@ -1,69 +1,64 @@
 import type { Metadata } from "next"
 import { siteConfig } from "@/lib/config"
 
-/** Primary H1 / brand positioning for London */
-export const brandHeadline = "Custom Workwear & Branded Clothing London"
+/** Primary H1 / brand positioning for Farnborough */
+export const brandHeadline = "Custom Workwear & Branded Clothing Farnborough"
 
-/** Local SEO — London, UK */
+/** Local SEO — Farnborough, Hampshire, UK */
 export const localSeo = {
-  city: "London",
-  county: "Greater London",
-  region: "London",
+  city: "Farnborough",
+  county: "Hampshire",
+  region: "South East England",
   regionCode: "GB-ENG",
   country: "United Kingdom",
   countryCode: "GB",
-  postalCode: "EC1",
-  streetAddress: "London",
-  latitude: 51.5074,
-  longitude: -0.1278,
-  phone: "+44 20 7946 0000",
-  phoneDisplay: "020 7946 0000",
-  email: "info@customworkwearlondon.co.uk",
+  postalCode: "GU14",
+  streetAddress: "Farnborough Business Park",
+  latitude: 51.2942,
+  longitude: -0.7556,
+  phone: "+44 1252 000000",
+  phoneDisplay: "01252 000 000",
+  email: "info@customworkwearfarnborough.com",
   serviceAreas: [
-    "London",
-    "Central London",
-    "City of London",
-    "Westminster",
-    "Camden",
-    "Islington",
-    "Hackney",
-    "Tower Hamlets",
-    "Southwark",
-    "Lambeth",
-    "Greenwich",
-    "Wandsworth",
-    "Hammersmith & Fulham",
-    "Kensington & Chelsea",
-    "Croydon",
-    "Ealing",
-    "Brent",
-    "Greater London",
+    "Farnborough",
+    "Aldershot",
+    "Fleet",
+    "Camberley",
+    "Frimley",
+    "Yateley",
+    "Farnham",
+    "Basingstoke",
+    "Guildford",
+    "Woking",
+    "Hampshire",
+    "Surrey",
+    "Berkshire",
   ],
 } as const
 
 export const primaryKeywords = [
-  "custom workwear london",
-  "branded workwear london",
-  "branded clothing london",
-  "custom print london",
-  "embroidery london",
-  "logo printing london",
-  "corporate clothing london",
-  "uniform printing london",
-  "hi-vis workwear london",
-  "workwear printing london",
-  "custom t-shirts london",
-  "polo shirt printing london",
-  "company workwear london",
-  "screen printing london",
+  "custom workwear Farnborough",
+  "branded workwear Farnborough",
+  "branded clothing Farnborough",
+  "custom print Farnborough",
+  "embroidery Farnborough",
+  "logo printing Farnborough",
+  "corporate clothing Farnborough",
+  "uniform printing Hampshire",
+  "hi-vis workwear Farnborough",
+  "workwear printing Surrey",
+  "custom t-shirts Farnborough",
+  "polo shirt printing Farnborough",
+  "company workwear Hampshire",
+  "screen printing Farnborough",
   "quote workwear printing",
 ] as const
 
 export const defaultTitle =
-  "Custom Workwear & Branded Clothing London | Print & Embroidery"
+  "Custom Workwear & Branded Clothing Farnborough | Print & Embroidery Hampshire"
 
 export const defaultDescription =
-  "Custom Workwear London — branded clothing, logo printing & embroidery for Greater London businesses. T-shirts, polos, hoodies, hi-vis & PPE. Free online quotes."
+  "Custom Workwear Farnborough — branded clothing, logo printing & embroidery for Hampshire, Surrey & Berkshire. T-shirts, polos, hoodies, hi-vis & PPE. Free online quotes."
 
 interface PageMetadataOptions {
   title: string
@@ -117,17 +112,17 @@ export function buildPageMetadata({
 }
 
 export function productMetaTitle(name: string): string {
-  return `${name} — Custom Print & Embroidery London | ${siteConfig.name}`
+  return `${name} — Custom Print & Embroidery Farnborough | ${siteConfig.name}`
 }
 
 export function productMetaDescription(name: string): string {
-  return `Order ${name} with custom logo print or embroidery in London. Configure online and request a free quote from Custom Workwear London.`
+  return `Order ${name} with custom logo print or embroidery in Farnborough, Hampshire. Configure online and request a free quote from Custom Workwear Farnborough.`
 }
 
 export function categoryMetaTitle(name: string): string {
-  return `${name} London | Custom Workwear & Branded Clothing`
+  return `${name} Farnborough | Custom Workwear & Branded Clothing Hampshire`
 }
 
 export function categoryMetaDescription(name: string): string {
-  return `Browse ${name.toLowerCase()} for custom print and embroidery in London. Custom Workwear London supplies Greater London businesses — request a no-obligation quote online.`
+  return `Browse ${name.toLowerCase()} for custom print and embroidery in Farnborough. Custom Workwear Farnborough supplies Hampshire, Surrey & Berkshire — request a no-obligation quote online.`
 }

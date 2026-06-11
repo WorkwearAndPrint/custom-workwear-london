@@ -55,7 +55,7 @@ export async function generateMetadata({
         description: productMetaDescription(product.name),
         path: `/${product.slug}`,
         keywords: [
-          `${product.name} London`,
+          `${product.name} Farnborough`,
           `custom ${product.name.toLowerCase()} printing`,
         ],
         ogImage: product.images[0]?.url,
@@ -76,8 +76,8 @@ export async function generateMetadata({
       description: categoryMetaDescription(category.name),
       path: `/${category.slug}`,
       keywords: [
-        `${category.name} London`,
-        `branded ${category.name.toLowerCase()} London`,
+        `${category.name} Farnborough`,
+        `branded ${category.name.toLowerCase()} Hampshire`,
         "custom workwear",
       ],
     })
